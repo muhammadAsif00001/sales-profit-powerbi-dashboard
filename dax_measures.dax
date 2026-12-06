@@ -1,0 +1,24 @@
+// ============================================================================
+// Core DAX Measures for Power BI Semantic Model (FactSales)
+// Author: Asif Ali
+// ============================================================================
+
+Total Net Revenue = SUM(FactSales[net_revenue])
+
+Total COGS = SUM(FactSales[cogs])
+
+Gross Profit = [Total Net Revenue] - [Total COGS]
+
+Gross Margin % = DIVIDE([Gross Profit], [Total Net Revenue], 0)
+
+Discount Leakage = SUMX(FactSales, FactSales[gross_sales] - FactSales[net_revenue])
+
+Avg Discount % = AVERAGE(FactSales[discount_rate])
+
+Revenue SPLY = CALCULATE([Total Net Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Revenue Growth % =
+DIVIDE([Total Net Revenue] - [Revenue SPLY], [Revenue SPLY], 0)
+
+High Discount Orders =
+CALCULATE(COUNTROWS(FactSales), FactSales[discount_rate] > 0.15)
